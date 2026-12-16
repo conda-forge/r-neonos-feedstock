@@ -1,0 +1,102 @@
+schema_version: 1
+
+context:
+  version: "1.2.0"
+
+package:
+  name: r-neonos
+  version: ${{ version }}
+
+source:
+  url:
+    - ${{ cran_mirror }}/src/contrib/neonOS_${{ version }}.tar.gz
+    - ${{ cran_mirror }}/src/contrib/Archive/neonOS/neonOS_${{ version }}.tar.gz
+  sha256: 75d00bf673c6f5f3754525d53a6c76d6e6ba8aa61efb8d654bb9c6ae11e8bc33
+
+build:
+  number: 0
+  noarch: generic
+  script: ${{ R }} CMD INSTALL --build .
+
+requirements:
+  host:
+    - r-base
+    - r-data.table
+    - r-httr
+    - r-jsonlite
+  run:
+    - r-base
+    - r-data.table
+    - r-httr
+    - r-jsonlite
+
+tests:
+  - r:
+      libraries:
+        - neonOS
+  - files:
+      source:
+        - tests/
+    requirements:
+      run:
+        - r-testthat
+    script:
+      - Rscript -e "testthat::test_file('tests/testthat.R', stop_on_failure=TRUE)"
+
+about:
+  homepage: https://github.com/NEONScience/NEON-OS-data-processing
+  summary: Basic Data Wrangling for NEON Observational Data
+  description: |-
+    NEON observational data are provided via the NEON Data
+    Portal <https://www.neonscience.org> and NEON API, and can be
+    downloaded and reformatted by the 'neonUtilities' package. NEON
+    observational data (human-observed measurements, and analyses
+    derived from human-collected samples, such as tree diameters
+    and algal chemistry) are published in a format consisting of
+    one or more tabular data files. This package provides tools for
+    performing common operations on NEON observational data,
+    including checking for duplicates and joining tables.
+  license: AGPL-3.0-only
+  license_file:
+    - ${{ PREFIX }}/lib/R/share/licenses/AGPL-3
+  repository: https://github.com/NEONScience/NEON-OS-data-processing
+  documentation: https://www.neonscience.org/resources/learning-hub/tutorials/download-explore-neon-data
+
+extra:
+  recipe-maintainers:
+    - conda-forge/r
+    - cklunch
+
+# The original CRAN metadata for this package was:
+
+# Package: neonOS
+# Title: Basic Data Wrangling for NEON Observational Data
+# Version: 1.2.0
+# Date: 2026-12-14
+# Authors@R: c(person("Claire","Lunch",email="clunch@battelleecology.org",role=c("aut","cre","ctb"),comment=c(ORCID="0000-0001-8753-6593")), person("Eric","Sokol",role=c("aut","ctb"),comment=c(ORCID="0000-0001-5923-0917")), person("Natalie","Robinson",role=c("aut","ctb"),comment=c(ORCID="0000-0002-1144-418X")), person("NEON (National Ecological Observatory Network)", role="aut"))
+# Description: NEON observational data are provided via the NEON Data Portal <https://www.neonscience.org>
+#   and NEON API, and can be downloaded and reformatted by the 'neonUtilities' package. NEON observational data
+#   (human-observed measurements, and analyses derived from human-collected samples, such as tree diameters and
+#   algal chemistry) are published in a format consisting of one or more tabular data files. This package provides
+#   tools for performing common operations on NEON observational data, including checking for duplicates and
+#   joining tables.
+# Depends: R (>= 4.2)
+# Imports: utils, data.table, httr, jsonlite
+# Suggests: testthat, neonUtilities, tidyr
+# License: AGPL-3
+# URL: https://github.com/NEONScience/NEON-OS-data-processing
+# BugReports: https://github.com/NEONScience/NEON-OS-data-processing/issues
+# Encoding: UTF-8
+# LazyData: true
+# Config/roxygen2/version: 8.1.0
+# NeedsCompilation: no
+# Packaged: 2026-12-14 23:29:02 UTC; clunch
+# Author: Claire Lunch [aut, cre, ctb] (ORCID:
+#     <https://orcid.org/0000-0001-8753-6593>),
+#   Eric Sokol [aut, ctb] (ORCID: <https://orcid.org/0000-0001-5923-0917>),
+#   Natalie Robinson [aut, ctb] (ORCID:
+#     <https://orcid.org/0000-0002-1144-418X>),
+#   NEON (National Ecological Observatory Network) [aut]
+# Maintainer: Claire Lunch <clunch@battelleecology.org>
+# Repository: CRAN
+# Date/Publication: 2026-12-15 14:40:16 UTC
