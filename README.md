@@ -5,7 +5,7 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/r-neonos-feedst
 
 Home: https://github.com/NEONScience/NEON-OS-data-processing
 
-Package license: AGPL-3.0-or-later
+Package license: AGPL-3.0-only
 
 Summary: Basic Data Wrangling for NEON Observational Data
 
@@ -13,14 +13,15 @@ Development: https://github.com/NEONScience/NEON-OS-data-processing
 
 Documentation: https://www.neonscience.org/resources/learning-hub/tutorials/download-explore-neon-data
 
-NEON observational data are provided via the NEON Data Portal <https://www.neonscience.org>
-and NEON API, and can be downloaded and reformatted by the "neonUtilities" package.
-NEON observational data (human-observed measurements, and analyses derived from
-human-collected samples, such as tree diameters and algal chemistry) are published
-in a format consisting of one or more tabular data files. This package provides
-tools for performing common operations on NEON observational data, including checking
-for duplicates and joining tables.
-
+NEON observational data are provided via the NEON Data
+Portal <https://www.neonscience.org> and NEON API, and can be
+downloaded and reformatted by the 'neonUtilities' package. NEON
+observational data (human-observed measurements, and analyses
+derived from human-collected samples, such as tree diameters
+and algal chemistry) are published in a format consisting of
+one or more tabular data files. This package provides tools for
+performing common operations on NEON observational data,
+including checking for duplicates and joining tables.
 
 Current build status
 ====================
